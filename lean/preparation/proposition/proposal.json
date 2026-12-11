@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be any nonempty set of even integers at least $4$",
+      "id": "even-cuts",
+      "lean_fragment": "  ∀ X Y : Set ℕ,\n    X.Nonempty → Y.Nonempty →\n    (∀ d ∈ X, Even d ∧ 4 ≤ d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $Y$ be any nonempty set of odd integers at least $5$",
+      "id": "odd-cuts",
+      "lean_fragment": "    X.Nonempty → Y.Nonempty →\n    (∀ d ∈ X, Even d ∧ 4 ≤ d) →\n    (∀ d ∈ Y, Odd d ∧ 5 ≤ d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $x=\\min X$, $y=\\min Y$, and $C=\\{1\\}\\cup X\\cup Y$.",
+      "id": "cut-set-and-minima",
+      "lean_fragment": "    let x := sInf X\n    let y := sInf Y\n    3 * x < y →\n    ∀ n : ℕ, 1 ≤ n → G (({1} : Set ℕ) ∪ X ∪ Y) n = G ({1, x} : Set ℕ) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the partition game **cut** with cut-set $D$ of positive integers, a legal move chooses one pile and splits it into $d+1$ nonempty piles for some $d\\in D$, preserving the total number of tokens.",
+      "id": "legal-options",
+      "lean_fragment": "      sInf ({g : ℕ | ∃ d ∈ C, ∃ piles : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ piles i) ∧\n        (Finset.univ : Finset (Fin (d + 1))).sum piles = size ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A split into piles of sizes $h_0,\\ldots,h_d$ has nim-value $G_D(h_0)\\oplus\\cdots\\oplus G_D(h_d)$, where $\\oplus$ is bitwise xor.",
+      "id": "option-nim-sum",
+      "lean_fragment": "        g = (List.ofFn fun i =>\n          if smaller : piles i < size then previous (piles i) smaller else 0).foldr Nat.xor 0}ᶜ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play, the last player to make a legal move wins. For a single pile of size $n$, the nim-value $G_D(n)$ is the least nonnegative integer missing from the values of its legal options.",
+      "id": "single-pile-mex",
+      "lean_fragment": "    Nat.strongRecOn (motive := fun _ => ℕ) n fun size previous =>\n      sInf ({g : ℕ | ∃ d ∈ C, ∃ piles : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ piles i) ∧\n        (Finset.univ : Finset (Fin (d + 1))).sum piles = size ∧\n        g = (List.ofFn fun i =>\n          if smaller : piles i < size then previous (piles i) smaller else 0).foldr Nat.xor 0}ᶜ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 2 asserts that if $3x<y$, then for every positive integer $n$,",
+      "id": "strict-threshold",
+      "lean_fragment": "    let x := sInf X\n    let y := sInf Y\n    3 * x < y →\n    ∀ n : ℕ, 1 ≤ n → G (({1} : Set ℕ) ∪ X ∪ Y) n = G ({1, x} : Set ℕ) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 2 asserts that if $3x<y$, then for every positive integer $n$,\n\n$$G_C(n)=G_{\\{1,x\\}}(n).$$",
+      "id": "pointwise-equality",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → G (({1} : Set ℕ) ∪ X ∪ Y) n = G ({1, x} : Set ℕ) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f7fff23465f10b1551ac364f89434f81f918985",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes a pointwise comparison between a Family B cut game and the game with only the cut of one and the least even cut. It gives the legal partition rule and the recursion for normal play.",
+      "credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda proposed Conjecture 2 in Section 7 of their fixed 2022 preprint. Their Theorem 19 establishes the corresponding reduction for cut sets consisting of one and even cuts of size at least four.",
+      "motivation": "The conjecture asks when adding sufficiently large odd cuts leaves every single-pile nim-value unchanged. The least additional odd cut must exceed three times the least even cut.",
+      "statement": "Let $X$ be any nonempty set of even integers at least $4$, and let $Y$ be any nonempty set of odd integers at least $5$. Set $x=\\min X$, $y=\\min Y$, and $C=\\{1\\}\\cup X\\cup Y$. Conjecture 2 asserts that if $3x<y$, then for every positive integer $n$,\n\n$$G_C(n)=G_{\\{1,x\\}}(n).$$",
+      "title": "Ellis–Thanatipanonda Conjecture 2 on the nim-sequences of Family B cut games"
+    },
+    "zh": {
+      "contribution": "冻结命题逐堆比较 B 类切集与只含切割数一和最小偶数切割数的切集，并把正常玩法中的合法分堆和尼姆值递推写入形式化定义。",
+      "credit": "Paul Ellis 与 Thotsaporn Aek Thanatipanonda 在二〇二二年固定预印本的第七节提出猜想二。两人在定理十九证明了由切割数一与至少为四的偶数切割数组成的切集已可作相应化简。",
+      "motivation": "这个猜想问加入足够大的奇数切割后，何时每个单堆的尼姆值都保持原值。它要求最小附加奇数切割数严格大于最小偶数切割数的三倍。",
+      "statement": "设 $X$ 和 $Y$ 是任意两个非空集合，$X$ 的元素都是至少为 $4$ 的偶数，$Y$ 的元素都是至少为 $5$ 的奇数。记 $x=\\min X$、$y=\\min Y$，令 $C=\\{1\\}\\cup X\\cup Y$。猜想 2 断言，若 $3x<y$，则对每个正整数 $n$ 都有\n\n$$G_C(n)=G_{\\{1,x\\}}(n).$$",
+      "title": "Ellis–Thanatipanonda 关于 B 类 cut 游戏尼姆序列的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031005-4C1B-EllisThanatipanondaCutFamilyBConjecture2",
+  "review_scope": {
+    "boundary_cases": "The heap index starts at one and the first heap has no legal moves. The odd cut threshold is strict, and a cut first becomes legal when the heap has at least one more token than the cut count.",
+    "correspondence": {
+      "conclusion": "For each positive heap size, the full Family B cut set gives the same single heap nim value as the two-element set containing one and the least even cut.",
+      "correspondence": "Set infima give the two minima. Finite indexed positive parts summing to the heap size encode the legal split. The XOR fold and infimum of the complement give the option value and the least excluded value.",
+      "definitions": "Section 1 gives the normal play rule, the positive part sizes and conserved sum, the bitwise XOR of option parts, and the least excluded natural number recurrence.",
+      "hypotheses": "The two cut sets are nonempty, with every even cut at least four and every odd cut at least five. Three times the least even cut is strictly less than the least odd cut.",
+      "reviewer": "site-review-5flQSQndeFpr0aFzv_N36P83vu-hsRTK-W8OeuPBSjo",
+      "scope": "The target is the entire conditional statement of the independently numbered Conjecture 2, with arbitrary sets and all positive heap sizes. The paper discusses arithmetic periodicity of all Family B games as a broader question.",
+      "source_statement": "Section 7 defines Family B on PDF page eighteen, and the first sentence of PDF page nineteen states the complete Conjecture 2."
+    },
+    "dependencies": "The target uses Mathlib for strong natural number recursion, sets, finite sums and bitwise XOR. Theorems 3 and 19 supply mathematical context while the target definition uses the original recurrence directly.",
+    "domains": "The source restrictions on integers are positive and transfer unchanged to natural numbers. The two sets can be infinite, since for each heap only smaller cuts can yield moves.",
+    "nonvacuity": "The singleton even cut set containing four and the singleton odd cut set containing thirteen meet the parity, lower bound and strict threshold conditions.",
+    "preparer": "site-publication-8f7fff23465f10b1551ac364f89434f81f918985",
+    "reviewer": "site-review-5flQSQndeFpr0aFzv_N36P83vu-hsRTK-W8OeuPBSjo",
+    "source_sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499",
+    "target_digest": "c8b391719c4a3f2ce3081ceedf40737f602cb7ffa7e8b433035e83fc39398484"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Ellis",
+      "Thotsaporn Aek Thanatipanonda"
+    ],
+    "locator": "arXiv:2203.02457v1, Section 7, Family B on PDF page 18 and Conjecture 2 at the top of page 19.",
+    "path": "README.md",
+    "prior_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda posed Conjecture 2. Their Theorem 19 shows that when the cut-set consists of one together with even cuts of size at least four, the sequence depends only on the least even cut.",
+    "revision": "8f7fff23465f10b1551ac364f89434f81f918985",
+    "sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499"
+  },
+  "source_digest": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499",
+  "sources": {
+    "README.md": {
+      "sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let G : Set ℕ → ℕ → ℕ := fun C n =>\n    Nat.strongRecOn (motive := fun _ => ℕ) n fun size previous =>\n      sInf ({g : ℕ | ∃ d ∈ C, ∃ piles : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ piles i) ∧\n        (Finset.univ : Finset (Fin (d + 1))).sum piles = size ∧\n        g = (List.ofFn fun i =>\n          if smaller : piles i < size then previous (piles i) smaller else 0).foldr Nat.xor 0}ᶜ)\n  ∀ X Y : Set ℕ,\n    X.Nonempty → Y.Nonempty →\n    (∀ d ∈ X, Even d ∧ 4 ≤ d) →\n    (∀ d ∈ Y, Odd d ∧ 5 ≤ d) →\n    let x := sInf X\n    let y := sInf Y\n    3 * x < y →\n    ∀ n : ℕ, 1 ≤ n → G (({1} : Set ℕ) ∪ X ∪ Y) n = G ({1, x} : Set ℕ) n\n",
+    "state": "preparing",
+    "target_digest": "c8b391719c4a3f2ce3081ceedf40737f602cb7ffa7e8b433035e83fc39398484"
+  },
+  "target_id": "proposition"
+}

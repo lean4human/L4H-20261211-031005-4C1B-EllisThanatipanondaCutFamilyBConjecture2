@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is allowed, while zero and two fall outside the stated lower bound.",
+      "clause": "even-cuts",
+      "conclusion": "Every permitted first set contributes its actual least member to the later comparison.",
+      "definitions": "All specified even integers are already positive, so representing them by natural numbers preserves the first domain.",
+      "dependencies": "Membership and parity use the standard natural number and set definitions from Mathlib.",
+      "hypotheses": "The first set must have a member, and each member is both even and at least four.",
+      "nonvacuity": "The singleton containing four satisfies both the parity and lower bound conditions.",
+      "quantifiers": "The target universally ranges over natural number sets, and the even cut condition is checked on each member of the first set.",
+      "scope_and_credit": "The Section 7 setup of Ellis and Thanatipanonda quantifies over arbitrary such sets, including infinite ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five is permitted by the domain condition, and the separate strict threshold determines whether it is admissible for the implication.",
+      "clause": "odd-cuts",
+      "conclusion": "The least member of the second set supplies the odd cut used in the threshold.",
+      "definitions": "All specified odd integers are positive and are represented exactly in the natural number domain.",
+      "dependencies": "The natural number forms of oddness and order express the Section 7 restrictions directly.",
+      "hypotheses": "Nonemptiness, odd parity and the inclusive lower bound of five are explicit hypotheses.",
+      "nonvacuity": "The singleton containing thirteen is an allowed odd cut set and meets the strict threshold with the singleton containing four.",
+      "quantifiers": "The second set is universally quantified independently of the first, and every member is subject to the odd cut condition.",
+      "scope_and_credit": "The original authors require a nonempty odd cut set in Family B and specify its lower bound in the Section 7 setup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least even cut is at least four, so it is distinct from one and makes the comparison cut set genuinely two element.",
+      "clause": "cut-set-and-minima",
+      "conclusion": "The full cut set joins the singleton containing one with both sets, and the comparison set contains one and the least even cut.",
+      "definitions": "The infimum of a nonempty natural number set is its attained least element, even when the set is infinite.",
+      "dependencies": "Well ordering of the natural numbers identifies the two infima without a finiteness assumption.",
+      "hypotheses": "Both set nonemptiness assumptions are used to identify the two infima with genuine members.",
+      "nonvacuity": "For the sets containing four and thirteen respectively, the full cut set consists of one, four and thirteen.",
+      "quantifiers": "For each pair of sets satisfying the hypotheses, the target forms their own minima and the corresponding cut sets.",
+      "scope_and_credit": "The notation for the minima and the precise Family B union come from Section 7 on PDF page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cut equal to or exceeding the heap size yields no split, and a heap of size one has no legal options.",
+      "clause": "legal-options",
+      "conclusion": "The formula enumerates exactly the source options before computing their nim values.",
+      "definitions": "A tuple indexed by the cut count plus one lists all parts and the finite sum expresses conservation of tokens.",
+      "dependencies": "The finite index type and its full sum implement the partition condition in Definition 1.",
+      "hypotheses": "All cuts in either compared set are positive, so every legal split contains at least two positive parts.",
+      "nonvacuity": "Both cut sets contain one, which yields the legal split into two unit heaps at size two.",
+      "quantifiers": "For a fixed heap size the existential cut and tuple range over every legal choice, with positivity required of each component.",
+      "scope_and_credit": "The positive cut rule is from PDF page one and the tuple of legal parts is from Definition 1 on PDF page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every legal part satisfies the recursion guard, leaving the fallback branch irrelevant for both compared cut sets.",
+      "clause": "option-nim-sum",
+      "conclusion": "The recursion keeps the same cut set on every part and produces the source value of the whole option.",
+      "definitions": "A right fold of bitwise XOR over the list of parts gives the nim sum, using zero as the identity.",
+      "dependencies": "Strong recursion supplies earlier values, and XOR is associative with identity zero.",
+      "hypotheses": "At least two positive parts sum to the original size, so each argument to the recursive call is strictly smaller.",
+      "nonvacuity": "For the two unit parts of a size two heap the fold includes the two zero nim values and gives zero.",
+      "quantifiers": "Each component indexed by the legal tuple contributes one recursively calculated value to the option XOR.",
+      "scope_and_credit": "This is Definition 2 and the bitwise nim sum on PDF page two of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty option set at heap size one has all natural numbers as its complement and therefore gives zero.",
+      "clause": "single-pile-mex",
+      "conclusion": "The resulting single heap values are the normal play Sprague–Grundy values compared by the conjecture.",
+      "definitions": "The natural number infimum of the complement selects the first nonnegative integer absent from the option values.",
+      "dependencies": "Well ordering and the bounded finite tuples make the infimum the required least excluded value.",
+      "hypotheses": "Legal cut counts and part sizes are bounded for a fixed heap, so the finite option value set has nonempty complement.",
+      "nonvacuity": "A heap of size two has the option of two unit heaps with option value zero and gives least excluded value one.",
+      "quantifiers": "The recursion determines a single natural number for each heap size using all possible values of its legal options.",
+      "scope_and_credit": "The recurrence is stated after Definition 2 on PDF page two, following the authors’ normal play convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality asserts no conclusion below the threshold, and equality of the two bounds is excluded by parity.",
+      "clause": "strict-threshold",
+      "conclusion": "Only when the strict inequality holds does the proposition assert equality for all positive heap sizes.",
+      "definitions": "Three times the least even cut is compared with the least odd cut in the usual natural number order.",
+      "dependencies": "No periodicity assumption is used in the threshold, which depends only on ordinary order, multiplication and the minima.",
+      "hypotheses": "The threshold keeps the source direction and strictness, with the odd minimum on the greater side.",
+      "nonvacuity": "The least allowed even cut can be four, and thirteen is an odd cut strictly above three times four.",
+      "quantifiers": "The condition is evaluated once for each pair of cut sets, before the universal quantification over heap sizes.",
+      "scope_and_credit": "The strict condition is part of the original Conjecture 2 opening PDF page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap size one is included and has value zero on each side, and the statement has no conclusion at heap size zero.",
+      "clause": "pointwise-equality",
+      "conclusion": "The target asserts the positive equality direction of the conjecture as an equality of individual nim values at every positive size.",
+      "definitions": "The left value uses the full Family B cut set and the right uses the cut set with one and the least even cut.",
+      "dependencies": "The comparison uses two instances of the same recursive definition for natural number nim values.",
+      "hypotheses": "The equality is conditional on both domains and the strict inequality, with no upper bound on heap size.",
+      "nonvacuity": "The singleton example with minima four and thirteen admits every positive heap size, including one as its first case.",
+      "quantifiers": "Every natural number at least one is quantified, with the same heap size used on both sides of the equality.",
+      "scope_and_credit": "The open assertion is Ellis and Thanatipanonda’s Conjecture 2, while their Theorem 19 covers the cut set with no additional odd cuts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21fb5e9f5aa9441897dfd998dfa4b6a6b8646943abc6206eb7447ecb0f2a4bae",
+  "repository": "lean4human/L4H-20261211-031005-4C1B-EllisThanatipanondaCutFamilyBConjecture2",
+  "reviewer_operation": "site-review-5flQSQndeFpr0aFzv_N36P83vu-hsRTK-W8OeuPBSjo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on PDF pages one and two supplies all rules and the nim value recurrence. Section 7 on PDF page eighteen supplies both set domains, their minima and the full Family B union. The first sentence on PDF page nineteen supplies the strict threshold and the equality for every positive heap size. The anchors account for every one of those requirements. Theorem 19 concerns the cut set before the additional odd cuts and is used as context.",
+  "source_digest": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499",
+  "target_id": "proposition"
+}

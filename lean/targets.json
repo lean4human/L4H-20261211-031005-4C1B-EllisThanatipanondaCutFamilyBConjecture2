@@ -24,6 +24,30 @@
           "value": "在猜想给定的最小附加奇数切割数的条件下，这个等式将由定理 3 的二元素切集序列确定每个单堆的尼姆值。"
         }
       },
+      "review": {
+        "boundary_cases": "The heap index starts at one and the first heap has no legal moves. The odd cut threshold is strict, and a cut first becomes legal when the heap has at least one more token than the cut count.",
+        "correspondence": {
+          "conclusion": "For each positive heap size, the full Family B cut set gives the same single heap nim value as the two-element set containing one and the least even cut.",
+          "correspondence": "Set infima give the two minima. Finite indexed positive parts summing to the heap size encode the legal split. The XOR fold and infimum of the complement give the option value and the least excluded value.",
+          "definitions": "Section 1 gives the normal play rule, the positive part sizes and conserved sum, the bitwise XOR of option parts, and the least excluded natural number recurrence.",
+          "hypotheses": "The two cut sets are nonempty, with every even cut at least four and every odd cut at least five. Three times the least even cut is strictly less than the least odd cut.",
+          "reviewer": "site-review-5flQSQndeFpr0aFzv_N36P83vu-hsRTK-W8OeuPBSjo",
+          "scope": "The target is the entire conditional statement of the independently numbered Conjecture 2, with arbitrary sets and all positive heap sizes. The paper discusses arithmetic periodicity of all Family B games as a broader question.",
+          "source_statement": "Section 7 defines Family B on PDF page eighteen, and the first sentence of PDF page nineteen states the complete Conjecture 2."
+        },
+        "dependencies": "The target uses Mathlib for strong natural number recursion, sets, finite sums and bitwise XOR. Theorems 3 and 19 supply mathematical context while the target definition uses the original recurrence directly.",
+        "domains": "The source restrictions on integers are positive and transfer unchanged to natural numbers. The two sets can be infinite, since for each heap only smaller cuts can yield moves.",
+        "evidence": {
+          "audit_sha256": "ba2003fbcc6cb7119795c7a0f556003ab612d109abe86e27984358bac0c65947",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21fb5e9f5aa9441897dfd998dfa4b6a6b8646943abc6206eb7447ecb0f2a4bae"
+        },
+        "nonvacuity": "The singleton even cut set containing four and the singleton odd cut set containing thirteen meet the parity, lower bound and strict threshold conditions.",
+        "preparer": "site-publication-8f7fff23465f10b1551ac364f89434f81f918985",
+        "reviewer": "site-review-5flQSQndeFpr0aFzv_N36P83vu-hsRTK-W8OeuPBSjo",
+        "source_sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499",
+        "target_digest": "c8b391719c4a3f2ce3081ceedf40737f602cb7ffa7e8b433035e83fc39398484"
+      },
       "source": {
         "authors": [
           "Paul Ellis",
@@ -35,7 +59,7 @@
         "revision": "8f7fff23465f10b1551ac364f89434f81f918985",
         "sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8b391719c4a3f2ce3081ceedf40737f602cb7ffa7e8b433035e83fc39398484"
     }
   }
