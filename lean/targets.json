@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031005-4C1B-EllisThanatipanondaCutFamilyBConjecture2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be any nonempty set of even integers at least $4$, and let $Y$ be any nonempty set of odd integers at least $5$. Set $x=\\min X$, $y=\\min Y$, and $C=\\{1\\}\\cup X\\cup Y$. Conjecture 2 asserts that if $3x<y$, then for every positive integer $n$,\n\n$$G_C(n)=G_{\\{1,x\\}}(n).$$",
+          "title": "Ellis–Thanatipanonda Conjecture 2 on the nim-sequences of Family B cut games",
+          "value": "Under the stated bound on the least additional odd cut, the equality would determine every single-pile nim-value from the two-element cut-set sequence computed in Theorem 3."
+        },
+        "zh": {
+          "statement": "设 $X$ 和 $Y$ 是任意两个非空集合，$X$ 的元素都是至少为 $4$ 的偶数，$Y$ 的元素都是至少为 $5$ 的奇数。记 $x=\\min X$、$y=\\min Y$，令 $C=\\{1\\}\\cup X\\cup Y$。猜想 2 断言，若 $3x<y$，则对每个正整数 $n$ 都有\n\n$$G_C(n)=G_{\\{1,x\\}}(n).$$",
+          "title": "Ellis–Thanatipanonda 关于 B 类 cut 游戏尼姆序列的猜想 2",
+          "value": "在猜想给定的最小附加奇数切割数的条件下，这个等式将由定理 3 的二元素切集序列确定每个单堆的尼姆值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Ellis",
+          "Thotsaporn Aek Thanatipanonda"
+        ],
+        "locator": "arXiv:2203.02457v1, Section 7, Family B on PDF page 18 and Conjecture 2 at the top of page 19.",
+        "path": "README.md",
+        "prior_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda posed Conjecture 2. Their Theorem 19 shows that when the cut-set consists of one together with even cuts of size at least four, the sequence depends only on the least even cut.",
+        "revision": "8f7fff23465f10b1551ac364f89434f81f918985",
+        "sha256": "c1eb498badf3eb7bca5d2838ba8a529e9c33fdc680383cc5dbe3902a2a20b499"
+      },
+      "state": "preparing",
+      "target_digest": "c8b391719c4a3f2ce3081ceedf40737f602cb7ffa7e8b433035e83fc39398484"
+    }
+  }
 }
